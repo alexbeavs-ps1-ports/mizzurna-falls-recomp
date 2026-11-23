@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Mizzurna Falls"
+id = "SLPS-01783"
+players = 1
+exe = "disc/SLPS017.83"
+disc = "disc/Mizzurna Falls (Japan).cue"
+discs = ["disc/Mizzurna Falls (Japan).cue"]
+disc_serials = ["SLPS-01783"]
+load_address = "0x80010000"
+entry_pc = "0x80079FBC"
+text_size = "0x00093800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Mizzurna Falls (Japan).bin"
+cue_name = "Mizzurna Falls (Japan).cue"
+boot_exe = "SLPS017.83"
+known_sizes = [399701232]
+known_md5 = [
+  "36a96b8e813c1f902446f7fed7d88dd3",
+]
+known_sha1 = [
+  "c49b2a1203831165e63e1129cfe413d4d23d7656",
+]
+known_crc32 = [
+  "a87f3497",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5500.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Mizzurna Falls Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "89be306bf359638df7b164b94735f37dd28d093a00c155b89bd0b2160222f3cb"
